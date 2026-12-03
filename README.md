@@ -1,22 +1,10 @@
 # Gerald for Family
 
-Independent, static-first destination in Gerald's Universe for Pre-K through elementary learners, families and caregivers.
+Independent, static-first destination in Gerald's Universe. Site: https://family.geraldsomehow.workers.dev/
 
-Initial development preview: https://family.geraldsomehow.workers.dev/ (deployment must be verified separately).
+## Content release v1
+Three comics, twelve nine-card shape sheets, four posters, panoramic banner, local branding and instrumental theme. Original Drive masters remain unchanged. Artwork is linked at full derivative resolution and downloadable. The single-page library keeps optional storytime audio playing while browsing its sections; explicit user playback, loop, default 55% volume where supported, no autoplay. No external assets, ads, analytics, tracking, embedded video, accounts or dependencies.
 
-## Source
+`public/index.html`, `public/styles.css`, `public/music.js`, `public/_headers` and `public/art/` form the static site. The no-index development policy remains until launch approval. `wrangler.jsonc` uses Worker family, assets ./public. Cloudflare deploys main.
 
-- `public/index.html`: initial homepage and honest coming-soon sections.
-- `public/styles.css`: responsive shared Gerald visual language and temporary CSS banner.
-- `public/_headers`: restrictive security and no-index headers for development preview.
-- `wrangler.jsonc`: Cloudflare Workers static assets, Worker name `family`.
-
-No runtime framework, scripts, third-party assets, analytics, ad integrations, user accounts or video embeds. Approved content and banner artwork will be added separately. Future video providers must guarantee ad-free playback; adjust the content security policy only for an approved provider. Keep Google Drive masters intact.
-
-## Preview and deployment
-
-Run `python3 -m http.server 8080 --directory public` for local layout preview. Cloudflare-specific headers apply on Workers, not this local server.
-
-Deploy through the authorized Gerald Cloudflare account using the existing Git integration or `npx wrangler deploy` from the repository root. Confirm the account and Worker name before deployment. Do not promote the preview on Gerald Home or remove no-index protections until the launch is approved.
-
-A Studio MidKnight production.
+For local source preview: `python3 -m http.server 8080 --directory public`. The release requires all asset files in public/art before merging into main; verify content and live playback after deployment.
