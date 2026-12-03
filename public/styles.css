@@ -1,0 +1,61 @@
+:root {
+  color-scheme: dark;
+  --bg: #09080d;
+  --surface: #121019;
+  --raised: #1a1722;
+  --line: #302938;
+  --text: #f7f4fb;
+  --muted: #cbc4d1;
+  --lime: #c7ff37;
+  --gold: #ffca66;
+  --cyan: #49e6ff;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body { margin: 0; color: var(--text); line-height: 1.6; }
+a { color: inherit; }
+.shell { width: min(calc(100% - 2.5rem), 90rem); margin-inline: auto; }
+.skip-link { position: fixed; left: 1rem; top: 1rem; z-index: 10; transform: translateY(-200%); padding: .8rem 1rem; background: var(--lime); color: #09080d; border-radius: .5rem; font-weight: 800; }
+.skip-link:focus { transform: none; }
+:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
+.site-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 5.8rem; border-bottom: 1px solid var(--line); }
+.brand { text-decoration: none; font-weight: 900; font-size: clamp(1.1rem, 2.4vw, 1.75rem); letter-spacing: -.04em; padding-block: .6rem; }
+.brand span, .site-footer strong span { color: var(--lime); }
+nav { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+nav a { display: inline-flex; align-items: center; min-height: 44px; padding: .5rem .3rem; text-decoration: none; font-weight: 700; }
+nav a:hover { color: var(--lime); text-decoration: underline; }
+main { padding-block: 1.5rem 3rem; }
+.hero { border: 1px solid var(--line); border-radius: 1rem; overflow: hidden; background: var(--surface); }
+.banner-placeholder { aspect-ratio: 64 / 27; display: grid; align-content: center; justify-items: center; gap: .2rem; background: radial-gradient(ellipse at 18% 25%, #384429 0%, transparent 58%), radial-gradient(ellipse at 90% 85%, #44304e 0%, transparent 55%), #1a1722; text-align: center; border-bottom: 1px solid var(--line); }
+.banner-mark { font-size: clamp(2.2rem, 9vw, 8rem); line-height: .95; font-weight: 950; letter-spacing: -.065em; }
+.banner-mark span { color: var(--lime); }
+.banner-subtitle { color: var(--gold); font-weight: 850; font-size: clamp(.85rem, 2.7vw, 2.2rem); letter-spacing: .18em; }
+.hero-copy { padding: clamp(1.5rem, 4vw, 3.5rem); }
+.eyebrow { color: var(--gold); text-transform: uppercase; font-size: .82rem; font-weight: 800; letter-spacing: .09em; margin: 0 0 .5rem; }
+h1, h2, h3 { line-height: 1.15; margin: 0 0 .8rem; }
+h1 { font-size: clamp(2.35rem, 5vw, 4.8rem); letter-spacing: -.05em; }
+h1 em { color: var(--lime); font-style: normal; }
+.hero-copy p:not(.eyebrow) { color: var(--muted); font-size: clamp(1.1rem, 2vw, 1.3rem); max-width: 60ch; margin: .8rem 0 0; }
+.hero-copy .build-note { font-size: 1rem; }
+.collection { margin-top: clamp(2rem, 5vw, 4rem); }
+h2 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); letter-spacing: -.035em; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.25rem; }
+.card { --accent: var(--lime); display: flex; flex-direction: column; align-items: flex-start; gap: .65rem; background: var(--raised); border: 1px solid var(--line); border-radius: 1rem; padding: clamp(1.25rem, 3vw, 2rem); }
+.card.comics { --accent: var(--gold); }
+.card.posters { --accent: var(--cyan); }
+.symbol { color: var(--accent); font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; line-height: 1; }
+.card h3 { font-size: 1.6rem; color: var(--accent); margin: .35rem 0 0; }
+.card p { font-size: 1.08rem; color: var(--muted); margin: 0 0 .5rem; }
+.pending { margin-top: auto; font-size: .9rem; color: var(--muted); font-weight: 700; }
+.site-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding: 2rem 0 3rem; color: var(--muted); border-top: 1px solid var(--line); font-size: .9rem; }
+.site-footer strong { color: var(--text); }
+@media (max-width: 52rem) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 40rem) {
+  .shell { width: calc(100% - 1.5rem); }
+  .site-header { flex-wrap: wrap; gap: .15rem .7rem; padding-block: .5rem; min-height: 4.7rem; }
+  nav { gap: .25rem .8rem; }
+  .cards { grid-template-columns: 1fr; }
+  main { padding-top: 1rem; }
+  .site-footer { flex-direction: column; }
+}
