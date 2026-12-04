@@ -1,0 +1,11 @@
+---
+import { getCollection } from 'astro:content';
+import ArtCard from './ArtCard.astro';
+const items = (await getCollection('family', ({data}) => !data.draft)).sort((a,b) => a.data.order-b.data.order || a.id.localeCompare(b.id));
+const of = (kind:string, group?:string) => items.filter(({data}) => data.kind===kind && (!group || data.group===group));
+const books=of('storybook');
+---
+<section class="library" id="comics" aria-labelledby="comics-title"><div class="section-head"><div><p class="eyebrow">Read</p><h2 id="comics-title">Comics &amp; Stories</h2><p>Small stories about friendship, sharing and trying again.</p></div><a href="#main">Back to top ↑</a></div><div class="art-grid comics">{of('comics').map(item => <ArtCard item={item} />)}</div></section>
+{books.length > 0 && <section class="library" id="storybooks" aria-labelledby="storybook-title"><div class="section-head"><div><p class="eyebrow">Read together</p><h2 id="storybook-title">Storybooks</h2></div><a href="/storybooks/">All storybooks →</a></div><div class="art-grid comics">{books.map(item => <ArtCard item={item} book={true} />)}</div></section>}
+<section class="library" id="learn" aria-labelledby="learn-title"><div class="section-head"><div><p class="eyebrow">Learn</p><h2 id="learn-title">Learning Cards</h2><p>Gerald's Shapes — illustrated sheets, nine cards on each sheet. Open a sheet at full size to read or print it.</p></div><a href="#main">Back to top ↑</a></div><h3 class="subheading">Flat shapes</h3><div class="art-grid">{of('learn','flat').map(item => <ArtCard item={item} />)}</div><h3 class="subheading">Solid shapes</h3><div class="art-grid">{of('learn','solid').map(item => <ArtCard item={item} />)}</div></section>
+<section class="library" id="posters" aria-labelledby="posters-title"><div class="section-head"><div><p class="eyebrow">Create &amp; explore</p><h2 id="posters-title">Posters</h2><p>Bring a little Gerald into your learning space. Open the full-size art or save a copy for printing.</p></div><a href="#main">Back to top ↑</a></div><div class="art-grid">{of('posters').map(item => <ArtCard item={item} />)}</div></section>

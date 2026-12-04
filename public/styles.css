@@ -6,3 +6,5 @@
 @media print{html,body{background:white;color:black}.site-header,.hero,.soundtrack,.categories,.section-head>a,.open-label,.download,footer{display:none}.shell{width:100%}.library{margin:0;break-before:page}.library:first-of-type{break-before:auto}.art-grid,.art-grid.comics{grid-template-columns:repeat(2,minmax(0,1fr))}.art-card{break-inside:avoid;background:white;border:0}.art-card img{background:white}.art-card h3,.section-head h2,.subheading,.section-head p,.eyebrow{color:black}}
 
 .music-controls button.secondary{background:var(--raised);color:var(--text);border:1px solid var(--line)}
+
+.storybook-pages{max-width:1000px;margin:2rem auto;display:grid;gap:1.5rem}.storybook-pages figure{margin:0;text-align:center}.storybook-pages img{margin:auto;width:auto;max-width:100%;height:auto}.storybook-pages figcaption{color:var(--muted);margin:.4rem 0}

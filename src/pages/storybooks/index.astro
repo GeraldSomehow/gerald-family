@@ -1,0 +1,7 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import ArtCard from '../../components/ArtCard.astro';
+import { getCollection } from 'astro:content';
+const books=(await getCollection('family',({data})=>data.kind==='storybook'&&!data.draft)).sort((a,b)=>b.data.order-a.data.order || a.id.localeCompare(b.id));
+---
+<SiteLayout title="Storybooks | Gerald for Family"><h1>Gerald's Storybooks</h1><p>Read and discover together.</p>{books.length ? <div class="art-grid comics">{books.map(item => <ArtCard item={item} book={true} />)}</div> : <p>No storybooks have been published yet.</p>}<p><a href="/">Back to Family</a></p></SiteLayout>

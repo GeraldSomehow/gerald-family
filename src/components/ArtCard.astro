@@ -1,0 +1,10 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { item: CollectionEntry<'family'>; book?: boolean }
+const {item, book=false} = Astro.props;
+const {title, images} = item.data;
+const image=images[0];
+---
+<article class="art-card">
+{book ? <a class="art-link" href={`/storybooks/${item.id}/`}><img src={image.src} alt={image.alt} loading="lazy" decoding="async" /><h3>{title}</h3><span class="open-label">Read story →</span></a> : <><a class="art-link" href={image.src} target="_blank" rel="noopener"><img src={image.src} alt={image.alt} loading="lazy" decoding="async" /><h3>{title}</h3><span class="open-label">Open full size ↗</span></a><a class="download" href={image.src} download={image.src.split('/').pop()}>Save image</a></>}
+</article>

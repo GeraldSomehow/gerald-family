@@ -1,0 +1,29 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import FamilyLibrary from "../components/FamilyLibrary.astro";
+import { getCollection } from "astro:content";
+const entries=await getCollection("family",({data})=>!data.draft);
+const count=(kind:string)=>entries.filter(({data})=>data.kind===kind).length;
+---
+<SiteLayout title="Gerald for Family — World of Adventures" music={true}>
+
+<section class="hero" aria-labelledby="welcome">
+<img class="banner" src="/art/branding/banner.webp" alt="Gerald opens a magical storybook overlooking a colorful world of adventures." width="2560" height="1080" fetchpriority="high">
+<div class="intro"><p class="eyebrow">A world of adventures</p><h1 id="welcome">Gerald for <span>Family.</span></h1><p>Read, learn and discover with Gerald! A little corner of the universe for curious kids, families and grown-ups who love to learn together.</p></div>
+</section>
+<section class="soundtrack" aria-labelledby="music-title">
+<div><h2 id="music-title">Storytime music</h2><p>Gerald for Family Theme · Instrumental · Loops</p></div>
+<div class="music-controls"><audio id="theme" controls loop preload="none" src="/art/audio/family-theme.mp3">Your browser does not support audio playback.</audio><button type="button" id="music-toggle" hidden aria-controls="theme" aria-pressed="false">Play music</button><button type="button" id="music-mute" class="secondary" hidden aria-controls="theme" aria-pressed="false">Mute</button><label id="volume-label" hidden for="music-volume">Volume <output id="volume-value">55%</output></label><input id="music-volume" type="range" min="0" max="100" value="55" step="1" hidden><span class="music-status" id="music-status" role="status"></span></div>
+</section>
+<section class="categories" aria-label="Explore the library">
+<a class="category" href="#comics"><img src="/art/branding/reader.webp" alt="" width="480" height="320"><div><h2>Comics &amp; Stories</h2><p>Little adventures with big lessons.</p><span class="category-action">{count('comics')} comics →</span></div></a>
+<a class="category" href="#learn"><img src="/art/branding/rainbow.webp" alt="" width="480" height="320"><div><h2>Learning Cards</h2><p>Discover shapes in the world around you.</p><span class="category-action">{count('learn')} printable sheets →</span></div></a>
+<a class="category" href="#posters"><img src="/art/branding/explorer.webp" alt="" width="480" height="320"><div><h2>Posters</h2><p>Colorful reminders to learn, laugh and discover.</p><span class="category-action">{count('posters')} posters →</span></div></a>
+<a class="category" href="/games/"><img src="/games/checkers/checkers_title.webp" alt="" width="480" height="320"><div><h2>Games</h2><p>Play with Gerald or with a friend.</p><span class="category-action">3 games →</span></div></a>
+</section>
+
+
+
+
+<FamilyLibrary />
+</SiteLayout>

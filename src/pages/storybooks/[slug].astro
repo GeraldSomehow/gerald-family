@@ -1,0 +1,8 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { getCollection, render } from 'astro:content';
+export async function getStaticPaths(){return (await getCollection('family',({data})=>data.kind==='storybook'&&!data.draft)).map(item=>({params:{slug:item.id},props:{item}}));}
+const {item}=Astro.props;
+const {Content}=await render(item);
+---
+<SiteLayout title={`${item.data.title} | Gerald for Family`} description={item.data.description}><a href="/storybooks/">← Storybooks</a><h1>{item.data.title}</h1>{item.data.description && <p>{item.data.description}</p>}<Content /><div class="storybook-pages">{item.data.images.map((image,i)=><figure><img src={image.src} alt={image.alt} loading={i===0?'eager':'lazy'} decoding="async" /><figcaption>Page {i+1} of {item.data.images.length}</figcaption></figure>)}</div><p><a href="/storybooks/">Back to storybooks</a></p></SiteLayout>

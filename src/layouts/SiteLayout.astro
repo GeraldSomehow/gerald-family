@@ -1,0 +1,31 @@
+---
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+interface Props { title: string; description?: string; game?: string; gameStyles?: boolean; music?: boolean }
+const { title, description = 'Read, learn, play and discover with Gerald.', game, gameStyles = false, music = false } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#09080d" />
+<meta name="robots" content="noindex" />
+<meta name="description" content={description} />
+<title>{title}</title>
+<link rel="icon" href="/art/branding/favicon.png" type="image/png" />
+<link rel="stylesheet" href="/styles.css" />
+{gameStyles && <link rel="stylesheet" href="/games/game.css" />}
+{music && <script is:inline src="/music.js" defer></script>}
+{game && <script is:inline src="/games/rules.js" defer></script>}
+{game && <script is:inline src="/games/game.js" defer></script>}
+</head>
+<body data-game={game} class={game} data-layout="family-astro-v1">
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<SiteHeader />
+<main id="main" data-release="family-astro-v1"><slot /></main>
+<SiteFooter />
+</div>
+</body>
+</html>

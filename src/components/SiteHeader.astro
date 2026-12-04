@@ -1,0 +1,12 @@
+---
+import {getCollection} from 'astro:content';
+const hasBooks=(await getCollection('family',({data})=>data.kind==='storybook'&&!data.draft)).length>0;
+---
+<header class="site-header">
+<a class="brand" href="/" aria-label="Gerald for Family home"><img src="/art/branding/wordmark.webp" alt="Gerald for Family" width="300" height="142"></a>
+<nav aria-label="Main navigation">
+<a href="https://home.geraldsomehow.workers.dev/">Gerald Home</a>
+<a href="/#comics">Comics</a><a href="/#learn">Learning Cards</a><a href="/#posters">Posters</a><a href="/games/">Games</a>{hasBooks && <a href="/storybooks/">Storybooks</a>}
+<a href="https://home.geraldsomehow.workers.dev/about/">About Gerald</a>
+</nav>
+</header>
