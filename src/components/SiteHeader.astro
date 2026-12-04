@@ -1,12 +1,13 @@
 ---
 import {getCollection} from 'astro:content';
+const path = Astro.url.pathname;
 const hasBooks=(await getCollection('family',({data})=>data.kind==='storybook'&&!data.draft)).length>0;
 ---
 <header class="site-header">
-<a class="brand" href="/" aria-label="Gerald for Family home"><img src="/art/branding/wordmark.webp" alt="Gerald for Family" width="300" height="142"></a>
+<a class="brand" href="/" aria-label="Gerald for Family home"><span class="brand-name">GERALD</span><span class="brand-division" aria-hidden="true">/ FAMILY</span></a>
 <nav aria-label="Main navigation">
 <a href="https://home.geraldsomehow.workers.dev/">Gerald Home</a>
-<a href="/#comics">Comics</a><a href="/#learn">Learning Cards</a><a href="/#posters">Posters</a><a href="/games/">Games</a>{hasBooks && <a href="/storybooks/">Storybooks</a>}
+<a href="/#comics">Comics</a><a href="/#learn">Learning Cards</a><a href="/#posters">Posters</a><a href="/games/" aria-current={path.startsWith("/games/") ? "page" : undefined}>Games</a>{hasBooks && <a href="/storybooks/" aria-current={path.startsWith("/storybooks/") ? "page" : undefined}>Storybooks</a>}
 <a href="https://home.geraldsomehow.workers.dev/about/">About Gerald</a>
 </nav>
 </header>
